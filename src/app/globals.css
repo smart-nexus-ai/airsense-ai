@@ -1,0 +1,71 @@
+/* src/app/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #00D4FF;
+  --brand-dark: #0097A7;
+  --brand-light: #E0F7FA;
+  --bg-base: #0A0F1A;
+  --bg-card: #111827;
+  --bg-elevated: #1A2235;
+  --bg-overlay: #060B14;
+  --aqi-good: #2E7D32;
+  --aqi-moderate: #F9A825;
+  --aqi-sensitive: #E65100;
+  --aqi-unhealthy: #B71C1C;
+  --aqi-very-bad: #4A148C;
+  --aqi-hazardous: #880E4F;
+}
+
+@layer base {
+  body {
+    @apply bg-[#0A0F1A] text-white font-sans antialiased;
+  }
+
+  /* Custom dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-bg-base;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-primary/50 rounded-full hover:bg-brand-primary;
+  }
+
+  /* Selection highlight */
+  ::selection {
+    @apply bg-brand-primary text-bg-base;
+  }
+}
+
+@layer utilities {
+  .glow-border {
+    @apply border border-brand-primary/30 shadow-glow-teal;
+  }
+}
+
+/* Lenis smooth scroll reset styles */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
